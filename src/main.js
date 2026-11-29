@@ -1054,6 +1054,7 @@ class PasswordBoardView extends ItemView {
     );
     locked.append(form, error);
     this.contentEl.appendChild(locked);
+    password.focus();
   }
 
   renderColumns() {
@@ -1066,7 +1067,15 @@ class PasswordBoardView extends ItemView {
       if (items) laneScrollTops.set(lane.dataset.categoryId, items.scrollTop);
     }
     this.columnsEl.replaceChildren();
-    const categories = this.plugin.db.categories.filter((item) => !this.categoryFilter || item.id === this.categoryFilter);
+    const query = this.query.toLocaleLowerCase();
+    const matchesQuery = (entry) => {
+      const haystack = [entry.title, ...entry.fields.flatMap((field) => [field.label, field.value])].join(" ").toLocaleLowerCase();
+      return haystack.includes(query);
+    };
+    const categories = this.plugin.db.categories.filter((item) => (
+      (!this.categoryFilter || item.id === this.categoryFilter) &&
+      (!query || this.plugin.db.entries.some((entry) => entry.categoryId === item.id && matchesQuery(entry)))
+    ));
     for (const category of categories) {
       const wrapper = makeEl("div", "vkp-lane-wrapper");
       wrapper.dataset.categoryId = category.id;
@@ -1077,9 +1086,7 @@ class PasswordBoardView extends ItemView {
       const title = makeEl("div", "vkp-lane-title-text", category.name);
       const entries = this.plugin.db.entries.filter((entry) => {
         if (entry.categoryId !== category.id) return false;
-        if (!this.query) return true;
-        const haystack = [entry.title, ...entry.fields.flatMap((field) => [field.label, field.value])].join(" ").toLocaleLowerCase();
-        return haystack.includes(this.query.toLocaleLowerCase());
+        return !query || matchesQuery(entry);
       });
       const count = makeEl("span", "vkp-lane-count", String(entries.length));
       makeIconButton(
@@ -1105,7 +1112,9 @@ class PasswordBoardView extends ItemView {
       wrapper.appendChild(column);
       this.columnsEl.appendChild(wrapper);
     }
-    if (!categories.length) this.columnsEl.appendChild(makeEl("p", "vkp-muted", t("Категорий пока нет. Добавьте первую кнопкой «Категория».", "No categories yet. Add one with the “Category” button.")));
+    if (!categories.length) this.columnsEl.appendChild(makeEl("p", "vkp-muted", query
+      ? t("Совпадений не найдено.", "No matches found.")
+      : t("Категорий пока нет. Добавьте первую кнопкой «Категория».", "No categories yet. Add one with the “Category” button.")));
     const addLane = makeEl("div", "vkp-lane-wrapper vkp-add-lane-wrapper");
     const addLaneButton = makeButton(addLane, t("+ Добавить категорию", "+ Add category"), () => this.addCategory(), "vkp-new-card-button");
     addLaneButton.classList.add("vkp-add-lane");

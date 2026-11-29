@@ -1837,6 +1837,7 @@ var PasswordBoardView = class extends ItemView {
     );
     locked.append(form, error);
     this.contentEl.appendChild(locked);
+    password.focus();
   }
   renderColumns() {
     if (!this.columnsEl || !this.plugin.db) return;
@@ -1848,7 +1849,12 @@ var PasswordBoardView = class extends ItemView {
       if (items) laneScrollTops.set(lane.dataset.categoryId, items.scrollTop);
     }
     this.columnsEl.replaceChildren();
-    const categories = this.plugin.db.categories.filter((item) => !this.categoryFilter || item.id === this.categoryFilter);
+    const query = this.query.toLocaleLowerCase();
+    const matchesQuery = (entry) => {
+      const haystack = [entry.title, ...entry.fields.flatMap((field) => [field.label, field.value])].join(" ").toLocaleLowerCase();
+      return haystack.includes(query);
+    };
+    const categories = this.plugin.db.categories.filter((item) => (!this.categoryFilter || item.id === this.categoryFilter) && (!query || this.plugin.db.entries.some((entry) => entry.categoryId === item.id && matchesQuery(entry))));
     for (const category of categories) {
       const wrapper = makeEl("div", "vkp-lane-wrapper");
       wrapper.dataset.categoryId = category.id;
@@ -1859,9 +1865,7 @@ var PasswordBoardView = class extends ItemView {
       const title = makeEl("div", "vkp-lane-title-text", category.name);
       const entries = this.plugin.db.entries.filter((entry) => {
         if (entry.categoryId !== category.id) return false;
-        if (!this.query) return true;
-        const haystack = [entry.title, ...entry.fields.flatMap((field) => [field.label, field.value])].join(" ").toLocaleLowerCase();
-        return haystack.includes(this.query.toLocaleLowerCase());
+        return !query || matchesQuery(entry);
       });
       const count = makeEl("span", "vkp-lane-count", String(entries.length));
       makeIconButton(
@@ -1888,7 +1892,7 @@ var PasswordBoardView = class extends ItemView {
       wrapper.appendChild(column);
       this.columnsEl.appendChild(wrapper);
     }
-    if (!categories.length) this.columnsEl.appendChild(makeEl("p", "vkp-muted", t("\u041A\u0430\u0442\u0435\u0433\u043E\u0440\u0438\u0439 \u043F\u043E\u043A\u0430 \u043D\u0435\u0442. \u0414\u043E\u0431\u0430\u0432\u044C\u0442\u0435 \u043F\u0435\u0440\u0432\u0443\u044E \u043A\u043D\u043E\u043F\u043A\u043E\u0439 \xAB\u041A\u0430\u0442\u0435\u0433\u043E\u0440\u0438\u044F\xBB.", "No categories yet. Add one with the \u201CCategory\u201D button.")));
+    if (!categories.length) this.columnsEl.appendChild(makeEl("p", "vkp-muted", query ? t("\u0421\u043E\u0432\u043F\u0430\u0434\u0435\u043D\u0438\u0439 \u043D\u0435 \u043D\u0430\u0439\u0434\u0435\u043D\u043E.", "No matches found.") : t("\u041A\u0430\u0442\u0435\u0433\u043E\u0440\u0438\u0439 \u043F\u043E\u043A\u0430 \u043D\u0435\u0442. \u0414\u043E\u0431\u0430\u0432\u044C\u0442\u0435 \u043F\u0435\u0440\u0432\u0443\u044E \u043A\u043D\u043E\u043F\u043A\u043E\u0439 \xAB\u041A\u0430\u0442\u0435\u0433\u043E\u0440\u0438\u044F\xBB.", "No categories yet. Add one with the \u201CCategory\u201D button.")));
     const addLane = makeEl("div", "vkp-lane-wrapper vkp-add-lane-wrapper");
     const addLaneButton = makeButton(addLane, t("+ \u0414\u043E\u0431\u0430\u0432\u0438\u0442\u044C \u043A\u0430\u0442\u0435\u0433\u043E\u0440\u0438\u044E", "+ Add category"), () => this.addCategory(), "vkp-new-card-button");
     addLaneButton.classList.add("vkp-add-lane");
