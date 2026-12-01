@@ -596,6 +596,9 @@ class EntryEditorModal extends Modal {
     const value = makeEl("textarea", "vkp-input vkp-field-value");
     value.placeholder = t("Значение", "Value");
     value.value = field.value || "";
+    value.autocapitalize = "off";
+    value.autocomplete = "off";
+    value.spellcheck = false;
     const grip = makeEl("button", "clickable-icon vkp-field-grip");
     grip.type = "button";
     grip.setAttribute("aria-label", t("Перетащить поле", "Drag field"));
@@ -653,6 +656,9 @@ class EntryEditorModal extends Modal {
       draggable: ".vkp-field-edit-row",
       handle: ".vkp-field-grip",
       direction: "vertical",
+      delayOnTouchStart: true,
+      delay: 120,
+      touchStartThreshold: 5,
       forceFallback: true,
       fallbackOnBody: true,
       fallbackTolerance: 4,
@@ -709,8 +715,8 @@ class EntryEditorModal extends Modal {
         event.keyCode !== 229 &&
         event.target.matches("input.vkp-input, select.vkp-input, textarea.vkp-input")
       ) {
-        // Shift+Enter inserts a line break in multi-line values.
-        if (event.target.matches("textarea") && event.shiftKey) return;
+        // Keep Enter available for newlines on touch keyboards; Ctrl/Cmd+Enter saves.
+        if (event.target.matches("textarea") && !(event.ctrlKey || event.metaKey)) return;
         event.preventDefault();
         this.saveButton?.click();
       }
@@ -801,7 +807,7 @@ class HelpModal extends Modal {
       t("В новых карточках поле «Сайт» идёт первым. Поля можно добавлять, переименовывать и менять их порядок отдельно в каждой карточке.", "New cards start with the Website field. Add, rename, and reorder fields independently in each card."),
       t("Кнопка генератора доступна, если название поля содержит «пароль» или «password» (без учёта регистра). Генератор создаёт 11–15 латинских букв и цифр без распространённых визуально похожих символов.", "The generator button is available when a field name contains “password” or “пароль”, regardless of case. It creates 11–15 Latin letters and digits, excluding commonly confused characters."),
       t("Поля, в названии которых есть «пароль» или «password» (без учёта регистра), скрыты по умолчанию. Нажмите на значок глаза, чтобы показать значение; при сворачивании карточки оно снова скрывается.", "Fields whose names contain “password” or “пароль”, regardless of case, are hidden by default. Use the eye icon to reveal a value; collapsing the card hides it again."),
-      t("Enter сохраняет карточку; Tab и Shift+Tab перемещаются по значениям, пропуская кнопки и названия полей. Shift+Enter вставляет новую строку.", "Enter saves the card. Tab and Shift+Tab move between values, skipping buttons and field names. Shift+Enter inserts a new line."),
+      t("В многострочных полях Enter вставляет новую строку; сохраните карточку кнопкой или нажмите Ctrl/Cmd+Enter. Tab и Shift+Tab перемещаются между полями.", "Enter inserts a new line in multi-line fields. Save with the button or press Ctrl/Cmd+Enter. Tab and Shift+Tab move between fields."),
     ]);
     addSection(t("Копирование и блокировка", "Clipboard and locking"), [
       t("Скопированные значения остаются в буфере обмена, пока вы не замените или не очистите их вручную.", "Copied values remain on the clipboard until you replace or clear them manually."),
@@ -918,15 +924,23 @@ class PasswordBoardView extends ItemView {
     });
     toolbar.append(search, filter);
     makeButton(toolbar, t("+ Категория", "+ Category"), () => this.addCategory(), "vkp-toolbar-button mod-cta");
-    makeButton(toolbar, t("Восстановить копию", "Restore copy"), () => this.plugin.openConflictRecovery(), "vkp-toolbar-button");
+    const moreButton = makeButton(toolbar, "⋯", () => {
+      const expanded = toolbar.classList.toggle("vkp-toolbar-expanded");
+      moreButton.setAttribute("aria-expanded", String(expanded));
+    }, "vkp-toolbar-more-toggle");
+    moreButton.setAttribute("aria-label", t("Другие действия", "More actions"));
+    moreButton.setAttribute("title", t("Другие действия", "More actions"));
+    moreButton.setAttribute("aria-expanded", "false");
+    const extraActions = makeEl("div", "vkp-toolbar-extra");
+    makeButton(extraActions, t("Восстановить копию", "Restore copy"), () => this.plugin.openConflictRecovery(), "vkp-toolbar-button");
     makeButton(
-      toolbar,
+      extraActions,
       this.plugin.editingMode ? t("Обычный режим", "Normal mode") : t("Режим редактирования", "Editing mode"),
       () => this.plugin.toggleEditingMode(),
       "vkp-toolbar-button",
     );
     let pointerLockFallback = null;
-    const lockButton = makeButton(toolbar, t("Заблокировать", "Lock"), () => {
+    const lockButton = makeButton(extraActions, t("Заблокировать", "Lock"), () => {
       if (pointerLockFallback !== null) window.clearTimeout(pointerLockFallback);
       pointerLockFallback = null;
       this.plugin.lock(true);
@@ -939,7 +953,8 @@ class PasswordBoardView extends ItemView {
         if (this.plugin.db && this.plugin.key) this.plugin.lock(true);
       }, 0);
     });
-    makeIconButton(toolbar, "circle-help", t("Справка Password Kanban", "Password Kanban help"), () => this.plugin.openHelp(), "vkp-toolbar-help");
+    makeIconButton(extraActions, "circle-help", t("Справка Password Kanban", "Password Kanban help"), () => this.plugin.openHelp(), "vkp-toolbar-help");
+    toolbar.appendChild(extraActions);
     board.appendChild(toolbar);
     this.columnsEl = makeEl("div", "vkp-columns");
     board.appendChild(this.columnsEl);
@@ -956,6 +971,9 @@ class PasswordBoardView extends ItemView {
       draggable: ".vkp-lane-wrapper[data-category-id]",
       handle: ".vkp-lane-grip",
       direction: "horizontal",
+      delayOnTouchStart: true,
+      delay: 120,
+      touchStartThreshold: 5,
       forceFallback: true,
       fallbackOnBody: true,
       fallbackTolerance: 4,
@@ -1102,13 +1120,13 @@ class PasswordBoardView extends ItemView {
       makeIconButton(controls, "trash-2", t("Удалить категорию", "Delete category"), () => this.deleteCategory(category), "vkp-icon-button vkp-danger");
       header.append(titleWrap, controls);
       column.appendChild(header);
+      const add = makeEl("div", "vkp-lane-add");
+      makeButton(add, t("+ Добавить аккаунт", "+ Add account"), () => this.addEntry(category.id), "vkp-new-card-button");
+      column.appendChild(add);
       const items = makeEl("div", "vkp-lane-items");
       items.dataset.categoryId = category.id;
       for (const entry of entries) items.appendChild(this.renderEntry(entry));
       column.appendChild(items);
-      const add = makeEl("div", "vkp-lane-add");
-      makeButton(add, t("+ Добавить аккаунт", "+ Add account"), () => this.addEntry(category.id), "vkp-new-card-button");
-      column.appendChild(add);
       wrapper.appendChild(column);
       this.columnsEl.appendChild(wrapper);
     }
@@ -1143,6 +1161,9 @@ class PasswordBoardView extends ItemView {
         draggable: ".vkp-card",
         handle: ".vkp-card-grip",
         direction: "vertical",
+        delayOnTouchStart: true,
+        delay: 120,
+        touchStartThreshold: 5,
         forceFallback: true,
         fallbackOnBody: true,
         fallbackTolerance: 4,

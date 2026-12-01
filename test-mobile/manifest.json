@@ -1,0 +1,10 @@
+{
+  "id": "password-kanban",
+  "name": "Password Kanban",
+  "version": "0.6.7",
+  "minAppVersion": "1.5.0",
+  "description": "EN: Encrypted password manager, password masking, drag-and-drop cards, reorderable columns, custom fields. | RU: Зашифрованный менеджер паролей, маскировка паролей, перетаскивание карточек, переставляемые колонки, настраиваемые поля.",
+  "author": "Yurden-MSKV",
+  "authorUrl": "https://github.com/Yurden-MSKV",
+  "isDesktopOnly": false
+}

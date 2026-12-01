@@ -19,7 +19,13 @@ An encrypted, category-based password manager that opens as an Obsidian Kanban-s
 
 ## Installation
 
-This plugin is installed in `.obsidian/plugins/password-kanban`. Enable **Password Kanban** in Obsidian's Community plugins settings. On first launch, create a master password of at least 12 characters.
+### Windows 11 and Android
+
+The plugin supports Obsidian Desktop on Windows 11 and Obsidian Mobile on Android. Install it from **Settings → Community plugins → Browse**, then enable **Password Kanban** on each device. If installing manually, place the plugin files in `<vault>/.obsidian/plugins/password-kanban` and enable it in Community plugins.
+
+On first launch, create a master password of at least 12 characters. To use the same database on both devices, sync the vault (including hidden `.obsidian` files if you want plugin settings synced), wait for sync to finish before opening the database on the other device, and use the same master password. Keep a separate backup of the vault; sync is not a backup.
+
+Drag cards and columns by their grip handles. On Android, tap and hold a grip briefly before dragging. Enter in a multi-line field inserts a new line; use **Save changes** when done (or Ctrl/Cmd+Enter with a hardware keyboard).
 
 ## Security
 
@@ -56,7 +62,11 @@ Requires Node.js and npm. Run `npm ci` followed by `npm run build`. SortableJS 1
 
 ### Установка
 
-Плагин устанавливается в `.obsidian/plugins/password-kanban`. Включите **Password Kanban** в настройках плагинов Obsidian. При первом запуске задайте мастер-пароль длиной не менее 12 символов.
+Плагин поддерживает Obsidian Desktop в Windows 11 и Obsidian Mobile на Android. Установите его через **Настройки → Сторонние плагины → Обзор**, затем включите **Password Kanban** на каждом устройстве. При ручной установке поместите файлы плагина в `<vault>/.obsidian/plugins/password-kanban` и включите его в настройках сторонних плагинов.
+
+При первом запуске задайте мастер-пароль длиной не менее 12 символов. Чтобы использовать одну базу на обоих устройствах, синхронизируйте vault (включая скрытые файлы `.obsidian`, если нужно синхронизировать настройки плагина), дождитесь завершения синхронизации перед открытием базы на другом устройстве и используйте тот же мастер-пароль. Храните отдельную резервную копию vault: синхронизация не заменяет резервное копирование.
+
+Перетаскивайте карточки и колонки за ручки. На Android перед перетаскиванием нажмите и немного удерживайте ручку. Enter в многострочном поле добавляет новую строку; для сохранения нажмите кнопку **Сохранить изменения** (или Ctrl/Cmd+Enter с аппаратной клавиатуры).
 
 ### Безопасность
 

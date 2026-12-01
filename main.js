@@ -1421,6 +1421,9 @@ var EntryEditorModal = class extends Modal {
     const value = makeEl("textarea", "vkp-input vkp-field-value");
     value.placeholder = t("\u0417\u043D\u0430\u0447\u0435\u043D\u0438\u0435", "Value");
     value.value = field.value || "";
+    value.autocapitalize = "off";
+    value.autocomplete = "off";
+    value.spellcheck = false;
     const grip = makeEl("button", "clickable-icon vkp-field-grip");
     grip.type = "button";
     grip.setAttribute("aria-label", t("\u041F\u0435\u0440\u0435\u0442\u0430\u0449\u0438\u0442\u044C \u043F\u043E\u043B\u0435", "Drag field"));
@@ -1476,6 +1479,9 @@ var EntryEditorModal = class extends Modal {
       draggable: ".vkp-field-edit-row",
       handle: ".vkp-field-grip",
       direction: "vertical",
+      delayOnTouchStart: true,
+      delay: 120,
+      touchStartThreshold: 5,
       forceFallback: true,
       fallbackOnBody: true,
       fallbackTolerance: 4,
@@ -1524,7 +1530,7 @@ var EntryEditorModal = class extends Modal {
         return;
       }
       if (event.key === "Enter" && !event.isComposing && event.keyCode !== 229 && event.target.matches("input.vkp-input, select.vkp-input, textarea.vkp-input")) {
-        if (event.target.matches("textarea") && event.shiftKey) return;
+        if (event.target.matches("textarea") && !(event.ctrlKey || event.metaKey)) return;
         event.preventDefault();
         this.saveButton?.click();
       }
@@ -1607,7 +1613,7 @@ var HelpModal = class extends Modal {
       t("\u0412 \u043D\u043E\u0432\u044B\u0445 \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0430\u0445 \u043F\u043E\u043B\u0435 \xAB\u0421\u0430\u0439\u0442\xBB \u0438\u0434\u0451\u0442 \u043F\u0435\u0440\u0432\u044B\u043C. \u041F\u043E\u043B\u044F \u043C\u043E\u0436\u043D\u043E \u0434\u043E\u0431\u0430\u0432\u043B\u044F\u0442\u044C, \u043F\u0435\u0440\u0435\u0438\u043C\u0435\u043D\u043E\u0432\u044B\u0432\u0430\u0442\u044C \u0438 \u043C\u0435\u043D\u044F\u0442\u044C \u0438\u0445 \u043F\u043E\u0440\u044F\u0434\u043E\u043A \u043E\u0442\u0434\u0435\u043B\u044C\u043D\u043E \u0432 \u043A\u0430\u0436\u0434\u043E\u0439 \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0435.", "New cards start with the Website field. Add, rename, and reorder fields independently in each card."),
       t("\u041A\u043D\u043E\u043F\u043A\u0430 \u0433\u0435\u043D\u0435\u0440\u0430\u0442\u043E\u0440\u0430 \u0434\u043E\u0441\u0442\u0443\u043F\u043D\u0430, \u0435\u0441\u043B\u0438 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u0435 \u043F\u043E\u043B\u044F \u0441\u043E\u0434\u0435\u0440\u0436\u0438\u0442 \xAB\u043F\u0430\u0440\u043E\u043B\u044C\xBB \u0438\u043B\u0438 \xABpassword\xBB (\u0431\u0435\u0437 \u0443\u0447\u0451\u0442\u0430 \u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430). \u0413\u0435\u043D\u0435\u0440\u0430\u0442\u043E\u0440 \u0441\u043E\u0437\u0434\u0430\u0451\u0442 11\u201315 \u043B\u0430\u0442\u0438\u043D\u0441\u043A\u0438\u0445 \u0431\u0443\u043A\u0432 \u0438 \u0446\u0438\u0444\u0440 \u0431\u0435\u0437 \u0440\u0430\u0441\u043F\u0440\u043E\u0441\u0442\u0440\u0430\u043D\u0451\u043D\u043D\u044B\u0445 \u0432\u0438\u0437\u0443\u0430\u043B\u044C\u043D\u043E \u043F\u043E\u0445\u043E\u0436\u0438\u0445 \u0441\u0438\u043C\u0432\u043E\u043B\u043E\u0432.", "The generator button is available when a field name contains \u201Cpassword\u201D or \u201C\u043F\u0430\u0440\u043E\u043B\u044C\u201D, regardless of case. It creates 11\u201315 Latin letters and digits, excluding commonly confused characters."),
       t("\u041F\u043E\u043B\u044F, \u0432 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u0438 \u043A\u043E\u0442\u043E\u0440\u044B\u0445 \u0435\u0441\u0442\u044C \xAB\u043F\u0430\u0440\u043E\u043B\u044C\xBB \u0438\u043B\u0438 \xABpassword\xBB (\u0431\u0435\u0437 \u0443\u0447\u0451\u0442\u0430 \u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430), \u0441\u043A\u0440\u044B\u0442\u044B \u043F\u043E \u0443\u043C\u043E\u043B\u0447\u0430\u043D\u0438\u044E. \u041D\u0430\u0436\u043C\u0438\u0442\u0435 \u043D\u0430 \u0437\u043D\u0430\u0447\u043E\u043A \u0433\u043B\u0430\u0437\u0430, \u0447\u0442\u043E\u0431\u044B \u043F\u043E\u043A\u0430\u0437\u0430\u0442\u044C \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435; \u043F\u0440\u0438 \u0441\u0432\u043E\u0440\u0430\u0447\u0438\u0432\u0430\u043D\u0438\u0438 \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0438 \u043E\u043D\u043E \u0441\u043D\u043E\u0432\u0430 \u0441\u043A\u0440\u044B\u0432\u0430\u0435\u0442\u0441\u044F.", "Fields whose names contain \u201Cpassword\u201D or \u201C\u043F\u0430\u0440\u043E\u043B\u044C\u201D, regardless of case, are hidden by default. Use the eye icon to reveal a value; collapsing the card hides it again."),
-      t("Enter \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u0435\u0442 \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0443; Tab \u0438 Shift+Tab \u043F\u0435\u0440\u0435\u043C\u0435\u0449\u0430\u044E\u0442\u0441\u044F \u043F\u043E \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F\u043C, \u043F\u0440\u043E\u043F\u0443\u0441\u043A\u0430\u044F \u043A\u043D\u043E\u043F\u043A\u0438 \u0438 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u044F \u043F\u043E\u043B\u0435\u0439. Shift+Enter \u0432\u0441\u0442\u0430\u0432\u043B\u044F\u0435\u0442 \u043D\u043E\u0432\u0443\u044E \u0441\u0442\u0440\u043E\u043A\u0443.", "Enter saves the card. Tab and Shift+Tab move between values, skipping buttons and field names. Shift+Enter inserts a new line.")
+      t("\u0412 \u043C\u043D\u043E\u0433\u043E\u0441\u0442\u0440\u043E\u0447\u043D\u044B\u0445 \u043F\u043E\u043B\u044F\u0445 Enter \u0432\u0441\u0442\u0430\u0432\u043B\u044F\u0435\u0442 \u043D\u043E\u0432\u0443\u044E \u0441\u0442\u0440\u043E\u043A\u0443; \u0441\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u0435 \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0443 \u043A\u043D\u043E\u043F\u043A\u043E\u0439 \u0438\u043B\u0438 \u043D\u0430\u0436\u043C\u0438\u0442\u0435 Ctrl/Cmd+Enter. Tab \u0438 Shift+Tab \u043F\u0435\u0440\u0435\u043C\u0435\u0449\u0430\u044E\u0442\u0441\u044F \u043C\u0435\u0436\u0434\u0443 \u043F\u043E\u043B\u044F\u043C\u0438.", "Enter inserts a new line in multi-line fields. Save with the button or press Ctrl/Cmd+Enter. Tab and Shift+Tab move between fields.")
     ]);
     addSection(t("\u041A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u0438 \u0431\u043B\u043E\u043A\u0438\u0440\u043E\u0432\u043A\u0430", "Clipboard and locking"), [
       t("\u0421\u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0435 \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F \u043E\u0441\u0442\u0430\u044E\u0442\u0441\u044F \u0432 \u0431\u0443\u0444\u0435\u0440\u0435 \u043E\u0431\u043C\u0435\u043D\u0430, \u043F\u043E\u043A\u0430 \u0432\u044B \u043D\u0435 \u0437\u0430\u043C\u0435\u043D\u0438\u0442\u0435 \u0438\u043B\u0438 \u043D\u0435 \u043E\u0447\u0438\u0441\u0442\u0438\u0442\u0435 \u0438\u0445 \u0432\u0440\u0443\u0447\u043D\u0443\u044E.", "Copied values remain on the clipboard until you replace or clear them manually."),
@@ -1714,15 +1720,23 @@ var PasswordBoardView = class extends ItemView {
     });
     toolbar.append(search, filter);
     makeButton(toolbar, t("+ \u041A\u0430\u0442\u0435\u0433\u043E\u0440\u0438\u044F", "+ Category"), () => this.addCategory(), "vkp-toolbar-button mod-cta");
-    makeButton(toolbar, t("\u0412\u043E\u0441\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C \u043A\u043E\u043F\u0438\u044E", "Restore copy"), () => this.plugin.openConflictRecovery(), "vkp-toolbar-button");
+    const moreButton = makeButton(toolbar, "\u22EF", () => {
+      const expanded = toolbar.classList.toggle("vkp-toolbar-expanded");
+      moreButton.setAttribute("aria-expanded", String(expanded));
+    }, "vkp-toolbar-more-toggle");
+    moreButton.setAttribute("aria-label", t("\u0414\u0440\u0443\u0433\u0438\u0435 \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u044F", "More actions"));
+    moreButton.setAttribute("title", t("\u0414\u0440\u0443\u0433\u0438\u0435 \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u044F", "More actions"));
+    moreButton.setAttribute("aria-expanded", "false");
+    const extraActions = makeEl("div", "vkp-toolbar-extra");
+    makeButton(extraActions, t("\u0412\u043E\u0441\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C \u043A\u043E\u043F\u0438\u044E", "Restore copy"), () => this.plugin.openConflictRecovery(), "vkp-toolbar-button");
     makeButton(
-      toolbar,
+      extraActions,
       this.plugin.editingMode ? t("\u041E\u0431\u044B\u0447\u043D\u044B\u0439 \u0440\u0435\u0436\u0438\u043C", "Normal mode") : t("\u0420\u0435\u0436\u0438\u043C \u0440\u0435\u0434\u0430\u043A\u0442\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u044F", "Editing mode"),
       () => this.plugin.toggleEditingMode(),
       "vkp-toolbar-button"
     );
     let pointerLockFallback = null;
-    const lockButton = makeButton(toolbar, t("\u0417\u0430\u0431\u043B\u043E\u043A\u0438\u0440\u043E\u0432\u0430\u0442\u044C", "Lock"), () => {
+    const lockButton = makeButton(extraActions, t("\u0417\u0430\u0431\u043B\u043E\u043A\u0438\u0440\u043E\u0432\u0430\u0442\u044C", "Lock"), () => {
       if (pointerLockFallback !== null) window.clearTimeout(pointerLockFallback);
       pointerLockFallback = null;
       this.plugin.lock(true);
@@ -1735,7 +1749,8 @@ var PasswordBoardView = class extends ItemView {
         if (this.plugin.db && this.plugin.key) this.plugin.lock(true);
       }, 0);
     });
-    makeIconButton(toolbar, "circle-help", t("\u0421\u043F\u0440\u0430\u0432\u043A\u0430 Password Kanban", "Password Kanban help"), () => this.plugin.openHelp(), "vkp-toolbar-help");
+    makeIconButton(extraActions, "circle-help", t("\u0421\u043F\u0440\u0430\u0432\u043A\u0430 Password Kanban", "Password Kanban help"), () => this.plugin.openHelp(), "vkp-toolbar-help");
+    toolbar.appendChild(extraActions);
     board.appendChild(toolbar);
     this.columnsEl = makeEl("div", "vkp-columns");
     board.appendChild(this.columnsEl);
@@ -1752,6 +1767,9 @@ var PasswordBoardView = class extends ItemView {
       draggable: ".vkp-lane-wrapper[data-category-id]",
       handle: ".vkp-lane-grip",
       direction: "horizontal",
+      delayOnTouchStart: true,
+      delay: 120,
+      touchStartThreshold: 5,
       forceFallback: true,
       fallbackOnBody: true,
       fallbackTolerance: 4,
@@ -1882,13 +1900,13 @@ var PasswordBoardView = class extends ItemView {
       makeIconButton(controls, "trash-2", t("\u0423\u0434\u0430\u043B\u0438\u0442\u044C \u043A\u0430\u0442\u0435\u0433\u043E\u0440\u0438\u044E", "Delete category"), () => this.deleteCategory(category), "vkp-icon-button vkp-danger");
       header.append(titleWrap, controls);
       column.appendChild(header);
+      const add = makeEl("div", "vkp-lane-add");
+      makeButton(add, t("+ \u0414\u043E\u0431\u0430\u0432\u0438\u0442\u044C \u0430\u043A\u043A\u0430\u0443\u043D\u0442", "+ Add account"), () => this.addEntry(category.id), "vkp-new-card-button");
+      column.appendChild(add);
       const items = makeEl("div", "vkp-lane-items");
       items.dataset.categoryId = category.id;
       for (const entry of entries) items.appendChild(this.renderEntry(entry));
       column.appendChild(items);
-      const add = makeEl("div", "vkp-lane-add");
-      makeButton(add, t("+ \u0414\u043E\u0431\u0430\u0432\u0438\u0442\u044C \u0430\u043A\u043A\u0430\u0443\u043D\u0442", "+ Add account"), () => this.addEntry(category.id), "vkp-new-card-button");
-      column.appendChild(add);
       wrapper.appendChild(column);
       this.columnsEl.appendChild(wrapper);
     }
@@ -1918,6 +1936,9 @@ var PasswordBoardView = class extends ItemView {
         draggable: ".vkp-card",
         handle: ".vkp-card-grip",
         direction: "vertical",
+        delayOnTouchStart: true,
+        delay: 120,
+        touchStartThreshold: 5,
         forceFallback: true,
         fallbackOnBody: true,
         fallbackTolerance: 4,
