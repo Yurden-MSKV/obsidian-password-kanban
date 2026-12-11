@@ -100,7 +100,7 @@
   display: flex;
   flex: 0 0 var(--lane-width, 272px);
   width: var(--lane-width, 272px);
-  height: 100%;
+  height: auto;
   max-height: 100%;
 }
 
@@ -132,8 +132,7 @@
   justify-content: space-between;
   gap: var(--size-4-1, 4px);
   padding-block: 8px;
-  padding-inline: 10px;
-  border-bottom: 1px solid var(--background-modifier-border);
+  padding-inline: 8px 12px;
 }
 
 .vkp-lane-title {
@@ -165,16 +164,40 @@
   display: flex;
   flex: 0 0 auto;
   align-items: center;
-  gap: 2px;
+  gap: 4px;
+}
+
+.vkp-lane-controls {
+  opacity: 0.65;
+  transition:
+    opacity 100ms ease;
+}
+
+.vkp-lane:hover .vkp-lane-controls,
+.vkp-lane:focus-within .vkp-lane-controls {
+  opacity: 1;
 }
 
 .vkp-lane-grip {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 24px;
+  padding: 2px;
   color: var(--text-faint);
   cursor: grab;
   touch-action: none;
 }
 
 .vkp-lane-grip:active {
+  cursor: grabbing;
+}
+
+.vkp-lane-header {
+  cursor: grab;
+  touch-action: none;
+}
+
+.vkp-lane-header:active {
   cursor: grabbing;
 }
 
@@ -216,16 +239,25 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 24px;
+  height: 24px;
   padding: 4px;
-  color: var(--text-muted);
+  color: var(--text-faint);
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: var(--radius-s);
+  box-shadow: none !important;
 }
 
 .vkp-icon-button svg,
 .vkp-copy svg {
-  width: var(--icon-size, 1em);
-  height: var(--icon-size, 1em);
+  width: var(--icon-size, 16px);
+  height: var(--icon-size, 16px);
+}
+
+.vkp-icon-button:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 1px;
 }
 
 .vkp-danger {
@@ -233,11 +265,27 @@
 }
 
 .vkp-lane-items {
-  flex: 1 1 auto;
+  flex: 0 1 auto;
   min-height: 48px;
+  max-height: 65vh;
   overflow-y: auto;
-  padding: 8px;
+  margin-inline: 4px;
+  padding: 4px;
   scrollbar-width: none;
+}
+
+.vkp-lane-items > .vkp-card {
+  margin-block: 4px 0;
+}
+
+.vkp-lane-items:empty::after {
+  display: block;
+  height: 2.55em;
+  margin-block-end: 4px;
+  border: 3px dashed rgba(var(--text-muted-rgb), 0.1);
+  border-radius: 6px;
+  content: "";
+  transition: border-color 200ms ease;
 }
 
 .vkp-lane-items::-webkit-scrollbar:vertical {
@@ -245,15 +293,35 @@
 }
 
 .vkp-card {
-  margin-block-end: 8px;
+  font-size: 0.875rem;
   overflow: hidden;
   background: var(--background-primary);
   border: 1px solid var(--background-modifier-border);
-  border-radius: 8px;
+  border-radius: var(--input-radius, 6px);
   transition:
     opacity 300ms cubic-bezier(0.25, 1, 0.5, 1),
     border-color 100ms ease,
     box-shadow 100ms ease;
+}
+
+.vkp-card.vkp-card-sort-fallback {
+  border: 2px solid var(--interactive-accent);
+  border-radius: var(--input-radius, 6px);
+  background: var(--background-primary);
+  box-shadow: var(--shadow-l);
+  color: var(--text-normal);
+  font-family: var(--font-interface-override, var(--font-interface-theme, var(--font-interface, var(--font-default, var(--default-font, sans-serif)))));
+  line-height: var(--line-height-normal, 1.5);
+  transition: none;
+}
+
+.vkp-card-actions,
+.vkp-card-actions * {
+  cursor: pointer;
+}
+
+.vkp-details .vkp-detail-value {
+  cursor: text;
 }
 
 .vkp-card:hover {
@@ -265,26 +333,24 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding-block: 6px;
+  gap: 4px;
+  min-height: 32px;
+  padding-block: 4px;
   padding-inline: 8px;
   background: var(--background-primary);
 }
 
-.vkp-card-title-wrap {
-  display: flex;
-  flex: 1 1 0;
-  align-items: center;
-  gap: 4px;
-  min-width: 0;
-}
-
 .vkp-card-grip {
-  flex: 0 0 auto;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 8px;
   color: var(--text-faint);
   cursor: grab;
   opacity: 0.7;
   touch-action: none;
+  user-select: none;
 }
 
 .vkp-card-grip:not(.is-sort-disabled):hover,
@@ -299,7 +365,16 @@
   opacity: 0.35;
 }
 
-.vkp-kanban button.vkp-card-title {
+.vkp-card-title-wrap {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.vkp-kanban button.vkp-card-title,
+.vkp-card-sort-fallback button.vkp-card-title {
   display: block;
   flex: 1 1 0;
   width: 0;
@@ -307,10 +382,12 @@
   min-width: 0;
   margin: 0;
   padding: 0;
-  color: var(--text-normal);
+  color: var(--text-normal) !important;
   font-family: inherit;
   font-size: var(--font-ui-small, 0.875rem);
   line-height: var(--line-height-tight, 1.3);
+  margin-block-start: 1px;
+  cursor: pointer;
   text-align: start;
   white-space: normal;
   overflow-wrap: anywhere;
@@ -322,14 +399,16 @@
   box-shadow: none !important;
 }
 
-.vkp-kanban button.vkp-card-title:hover {
-  color: var(--text-accent);
+.vkp-kanban button.vkp-card-title:hover,
+.vkp-card-sort-fallback button.vkp-card-title:hover {
+  color: var(--text-normal) !important;
   background: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
 }
 
-.vkp-kanban button.vkp-card-title:focus-visible {
+.vkp-kanban button.vkp-card-title:focus-visible,
+.vkp-card-sort-fallback button.vkp-card-title:focus-visible {
   outline: 2px solid var(--interactive-accent);
   outline-offset: 2px;
 }
@@ -342,7 +421,7 @@
 }
 
 .vkp-card-actions {
-  opacity: 0;
+  opacity: 0.65;
   transition: opacity 100ms ease;
 }
 
@@ -407,21 +486,23 @@
 .vkp-reveal:hover,
 .vkp-icon-button:hover {
   color: var(--text-normal);
-  background: var(--background-modifier-hover);
+  background: var(--background-modifier-hover) !important;
 }
 
 .vkp-lane-add {
   flex: 0 0 auto;
   padding: 4px 8px 8px;
+  border-bottom: 1px solid var(--background-modifier-border);
 }
 
 .vkp-new-card-button {
   width: 100%;
   padding: 8px 10px;
-  color: var(--text-muted);
-  text-align: start;
+  color: var(--text-accent);
+  text-align: center;
   background: transparent;
-  border: 0;
+  border: 1px solid var(--interactive-accent);
+  border-radius: var(--button-radius, var(--radius-s));
   box-shadow: none;
 }
 
@@ -602,12 +683,11 @@
   grid-template-columns: 36px minmax(100px, 0.8fr) minmax(140px, 1.4fr) 112px 36px;
   align-items: start;
   gap: 10px;
+  cursor: grab;
 }
 
-.vkp-field-edit-row > .vkp-input {
-  min-width: 0;
-  min-height: 36px;
-  margin: 0;
+.vkp-field-edit-row:active {
+  cursor: grabbing;
 }
 
 .vkp-field-grip {
@@ -630,6 +710,12 @@
 .vkp-field-grip svg {
   width: var(--icon-size, 1em);
   height: var(--icon-size, 1em);
+}
+
+.vkp-field-edit-row > .vkp-input {
+  min-width: 0;
+  min-height: 36px;
+  margin: 0;
 }
 
 .vkp-field-edit-row .vkp-small {
@@ -657,6 +743,10 @@
 
 @media (hover: none) {
   .vkp-card-actions {
+    opacity: 1;
+  }
+
+  .vkp-lane-controls {
     opacity: 1;
   }
 
@@ -708,8 +798,12 @@
   }
 
   .vkp-lane-wrapper[data-category-id] {
-    height: max(160px, calc(100% - var(--vkp-mobile-bottom-clearance)));
-    max-height: max(160px, calc(100% - var(--vkp-mobile-bottom-clearance)));
+    height: auto;
+    max-height: calc(100% - var(--vkp-mobile-bottom-clearance));
+  }
+
+  .vkp-lane-items {
+    max-height: 55dvh;
   }
 
   .vkp-field-edit-row {
@@ -725,6 +819,11 @@
   .vkp-detail-row {
     grid-template-columns: minmax(50px, 0.6fr) minmax(65px, 1.4fr) 36px 36px;
     gap: 4px;
+  }
+
+  .vkp-icon-button {
+    width: 32px;
+    height: 32px;
   }
 
   .vkp-toolbar-button {

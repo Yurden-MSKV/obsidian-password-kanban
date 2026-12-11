@@ -8,7 +8,7 @@ An encrypted, category-based password manager that opens as an Obsidian Kanban-s
 
 ## Features
 
-- Use a card's grip to reorder it within a column or move it between categories.
+- Clear search, then drag a card by its grip to reorder it within a column or move it between categories.
 - Drag a column's grip to reorder columns; drag field grips in the editor to reorder fields.
 - Expand cards inline; add and rename custom fields per card.
 - Search, one-click field copying, and a password generator available when a field name contains “password” or “пароль” (case-insensitive).
@@ -25,7 +25,7 @@ The plugin supports Obsidian Desktop on Windows 11 and Obsidian Mobile on Androi
 
 On first launch, create a master password of at least 12 characters. To use the same database on both devices, sync the vault (including hidden `.obsidian` files if you want plugin settings synced), wait for sync to finish before opening the database on the other device, and use the same master password. Keep a separate backup of the vault; sync is not a backup.
 
-Drag cards and columns by their grip handles. On Android, tap and hold a grip briefly before dragging. Enter in a multi-line field inserts a new line; use **Save changes** when done (or Ctrl/Cmd+Enter with a hardware keyboard).
+Drag cards, columns, and fields by their grips. On Android, press and hold a grip briefly before dragging. Enter in a multi-line field inserts a new line; use **Save changes** when done (or Ctrl/Cmd+Enter with a hardware keyboard).
 
 ## Security
 
@@ -51,8 +51,8 @@ Requires Node.js and npm. Run `npm ci` followed by `npm run build`. SortableJS 1
 
 ### Возможности
 
-- Беритесь за ручку карточки, чтобы менять её порядок в колонке или перемещать между категориями.
-- Перетаскивайте колонку за ручку в её заголовке, чтобы менять порядок колонок; в редакторе перетаскивайте поля за ручки.
+- Очистите поиск и перетаскивайте карточку за ручку, чтобы менять её порядок в колонке или перемещать между категориями.
+- Перетаскивайте колонку за ручку в её заголовке, а поле — за ручку в редакторе, чтобы менять их порядок.
 - Просмотр карточек без открытия отдельного окна; добавление и переименование полей.
 - Поиск, копирование значений полей и генератор, доступный для названий, содержащих «пароль» или «password» (без учёта регистра).
 - Поля, названия которых содержат «пароль» или «password», скрыты по умолчанию и отображаются по запросу (без учёта регистра).
@@ -66,7 +66,7 @@ Requires Node.js and npm. Run `npm ci` followed by `npm run build`. SortableJS 1
 
 При первом запуске задайте мастер-пароль длиной не менее 12 символов. Чтобы использовать одну базу на обоих устройствах, синхронизируйте vault (включая скрытые файлы `.obsidian`, если нужно синхронизировать настройки плагина), дождитесь завершения синхронизации перед открытием базы на другом устройстве и используйте тот же мастер-пароль. Храните отдельную резервную копию vault: синхронизация не заменяет резервное копирование.
 
-Перетаскивайте карточки и колонки за ручки. На Android перед перетаскиванием нажмите и немного удерживайте ручку. Enter в многострочном поле добавляет новую строку; для сохранения нажмите кнопку **Сохранить изменения** (или Ctrl/Cmd+Enter с аппаратной клавиатуры).
+Перетаскивайте карточки, колонки и поля за ручки. На Android перед перетаскиванием нажмите и немного удерживайте ручку. Enter в многострочном поле добавляет новую строку; для сохранения нажмите кнопку **Сохранить изменения** (или Ctrl/Cmd+Enter с аппаратной клавиатуры).
 
 ### Безопасность
 

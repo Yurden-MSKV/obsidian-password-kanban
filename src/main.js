@@ -656,7 +656,7 @@ class EntryEditorModal extends Modal {
       draggable: ".vkp-field-edit-row",
       handle: ".vkp-field-grip",
       direction: "vertical",
-      delayOnTouchStart: true,
+      delayOnTouchOnly: true,
       delay: 120,
       touchStartThreshold: 5,
       forceFallback: true,
@@ -799,7 +799,7 @@ class HelpModal extends Modal {
 
     addSection(t("Доска и карточки", "Board and cards"), [
       t("Добавляйте аккаунты в нужную колонку. Карточка раскрывается нажатием на её название.", "Add accounts to the appropriate column. Click a card title to expand it."),
-      t("Беритесь за ручку на карточке, чтобы менять её порядок в колонке или переносить в другую категорию. Ручки в заголовках колонок и редакторе меняют порядок колонок и полей.", "Use a card's grip to reorder it within a column or move it to another category. Grips in column headers and the editor reorder columns and fields."),
+      t("Очистите поиск, чтобы менять порядок карточек. Перетаскивайте карточку за ручку; ручки в заголовках колонок и в редакторе меняют порядок колонок и полей.", "Clear the search to reorder cards. Drag a card by its grip; use the grips in column headers and the editor to reorder columns and fields."),
       t("Страница менеджера закрыта при запуске Obsidian. Откройте её значком Password Kanban на левой панели; если хранилище заблокировано, введите мастер-пароль прямо на странице.", "The manager page stays closed when Obsidian starts. Open it from the Password Kanban icon in the left ribbon; when locked, enter the master password directly on the page."),
       t("Поиск работает по названию карточки и значениям полей, пока хранилище разблокировано.", "Search matches card titles and field values while the vault is unlocked."),
     ]);
@@ -971,7 +971,7 @@ class PasswordBoardView extends ItemView {
       draggable: ".vkp-lane-wrapper[data-category-id]",
       handle: ".vkp-lane-grip",
       direction: "horizontal",
-      delayOnTouchStart: true,
+      delayOnTouchOnly: true,
       delay: 120,
       touchStartThreshold: 5,
       forceFallback: true,
@@ -1161,7 +1161,7 @@ class PasswordBoardView extends ItemView {
         draggable: ".vkp-card",
         handle: ".vkp-card-grip",
         direction: "vertical",
-        delayOnTouchStart: true,
+        delayOnTouchOnly: true,
         delay: 120,
         touchStartThreshold: 5,
         forceFallback: true,
