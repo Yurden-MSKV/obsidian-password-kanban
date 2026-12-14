@@ -1413,9 +1413,8 @@ var EntryEditorModal = class extends Modal {
     this.fieldSortable = null;
   }
   addFieldRow(container, field = {}) {
-    const row = makeEl("div", "vkp-field-edit-row");
+    const row = makeEl("div", "vkp-field-edit-row vkp-field-edit-row-flat");
     row.dataset.id = field.id || crypto.randomUUID();
-    const controls = makeEl("div", "vkp-field-edit-controls");
     const label = makeEl("input", "vkp-input vkp-field-label");
     label.placeholder = t("\u041D\u0430\u0437\u0432\u0430\u043D\u0438\u0435 \u043F\u043E\u043B\u044F", "Field name");
     label.value = field.label || "";
@@ -1455,8 +1454,7 @@ var EntryEditorModal = class extends Modal {
     remove.addEventListener("click", () => {
       row.remove();
     });
-    controls.append(grip, label, generate, remove);
-    row.append(controls, value);
+    row.append(grip, label, value, generate, remove);
     container.appendChild(row);
   }
   onOpen() {
