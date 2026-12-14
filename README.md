@@ -4,86 +4,52 @@
 
 ## English
 
-An encrypted, category-based password manager that opens as an Obsidian Kanban-style board. The interface follows the active Obsidian theme, including its interface and text fonts, and supports English and Russian based on Obsidian's language setting.
+### 1. Open and unlock your vault
 
-## Features
+Click the Password Kanban key icon in the left ribbon to open the board. It stays closed when Obsidian starts. The first time you open it, choose a master password of at least 12 characters. You will need it each time you unlock the database; it is not stored, and it cannot be recovered if you forget it.
 
-- Clear search, then drag a card by its grip to reorder it within a column or move it between categories.
-- Drag a column's grip to reorder columns; drag field grips in the editor to reorder fields.
-- Expand cards inline; add and rename custom fields per card.
-- Search, one-click field copying, and a password generator available when a field name contains “password” or “пароль” (case-insensitive).
-- Fields whose names contain “password” or “пароль” are masked by default and can be revealed on demand (case-insensitive).
-- The vault locks when Obsidian loses focus or after five minutes of inactivity. Temporary Editing mode disables focus-loss locking and resets its five-minute lock timer whenever you interact with Obsidian.
-- Copied values remain on the clipboard until replaced or cleared manually.
-- The manager page stays closed at vault startup and opens from the left ribbon icon. When locked, enter the master password directly on the page.
+### 2. Add and manage cards
 
-## Installation
+In the category you want, click **+ Add account**. Give the card a title, then fill in or rename its fields. Add, remove, and reorder fields in the editor; new cards start with Website, Username, Password, and Notes fields. Save your changes when you are done. Press Enter in a multi-line field to add a line, or use **Ctrl/Cmd+Enter** to save with a hardware keyboard.
 
-### Windows 11 and Android
+Use **+ Add category** to create a column, and the pencil in its header to rename it. Click a card title to expand it, or use the pencil button to edit it. Search matches card titles and field values while the database is unlocked. Drag cards, columns, and fields by their grips to move or reorder them; clear the search before dragging a card. On Android, press and hold a grip briefly before dragging.
 
-The plugin supports Obsidian Desktop on Windows 11 and Obsidian Mobile on Android. Install it from **Settings → Community plugins → Browse**, then enable **Password Kanban** on each device. If installing manually, place the plugin files in `<vault>/.obsidian/plugins/password-kanban` and enable it in Community plugins.
+Fields named with “password” or “пароль” are masked by default. Reveal them when needed, or use the **Generate** button shown for those fields. Copy a value with its copy button; copied text stays on your clipboard until you replace or clear it yourself.
 
-On first launch, create a master password of at least 12 characters. To use the same database on both devices, sync the vault (including hidden `.obsidian` files if you want plugin settings synced), wait for sync to finish before opening the database on the other device, and use the same master password. Keep a separate backup of the vault; sync is not a backup.
+### 3. Sync the database between devices
 
-Drag cards, columns, and fields by their grips. On Android, press and hold a grip briefly before dragging. Enter in a multi-line field inserts a new line; use **Save changes** when done (or Ctrl/Cmd+Enter with a hardware keyboard).
+The encrypted database is `.password-kanban.enc` in the vault root. To use it on another device, sync the same vault, wait for sync to finish before opening the database there, and enter the same master password. Include hidden `.obsidian` files in sync only if you also want to sync plugin settings. Keep a separate backup—sync is not a backup.
 
-## Security
+If a sync conflict is detected, the plugin leaves the main database untouched and saves a local encrypted copy in `.password-kanban-conflicts`. Restore it with the **Restore a local copy after a sync conflict** command.
 
-- Database file: `.password-kanban.enc` in the vault root.
-- Encryption: AES-256-GCM; the key is derived with PBKDF2-HMAC-SHA-256 (600,000 iterations).
-- Passwords and card data are not written to Markdown, and the master password is not stored.
-- A forgotten master password cannot be recovered.
-- The plugin has not received an independent security audit. It protects the vault file at rest, but cannot protect against malware running on an unlocked device.
+### 4. Know the security limits
 
-## Sync and limitations
+The database uses AES-256-GCM encryption with a key derived by PBKDF2-HMAC-SHA-256 (600,000 iterations). Passwords and card data are not written to Markdown. It locks when Obsidian loses focus or after five minutes of inactivity. To switch away from Obsidian without locking, enable **Editing mode** from the board toolbar; it disables focus-loss locking, but the database still locks after five minutes without activity (the timer resets when you interact with Obsidian). Locking discards unsaved editor changes.
 
-Sync conflicts are detected on a best-effort basis. A local conflict copy is saved in `.password-kanban-conflicts` and can be restored with the **Restore a local copy after a sync conflict** command.
-
-Import, export, automatic backups, and master-password changes are not included in this version. Check that vault sync has completed before using the same database on another device.
-
-## Build
-
-Requires Node.js and npm. Run `npm ci` followed by `npm run build`. SortableJS 1.15.7 is bundled into `main.js`; the plugin does not load it from a CDN or make network requests for sorting. Third-party license: [SortableJS MIT notice](THIRD_PARTY_NOTICES.md).
+The plugin has not received an independent security audit; it protects the database file at rest, but not against malware on an unlocked device. Import, export, automatic backups, and changing the master password are not supported.
 
 ## Русский
 
-Зашифрованный менеджер паролей по категориям в виде канбан-доски. Интерфейс следует активной теме Obsidian, включая шрифты, и автоматически переключается между русским и английским языками по настройке языка Obsidian.
+### 1. Откройте и разблокируйте хранилище
 
-### Возможности
+Нажмите значок-ключ Password Kanban на левой панели, чтобы открыть доску. При запуске Obsidian она остаётся закрытой. При первом открытии задайте мастер-пароль длиной не менее 12 символов. Он понадобится для разблокировки базы; мастер-пароль нигде не сохраняется, и восстановить его нельзя.
 
-- Очистите поиск и перетаскивайте карточку за ручку, чтобы менять её порядок в колонке или перемещать между категориями.
-- Перетаскивайте колонку за ручку в её заголовке, а поле — за ручку в редакторе, чтобы менять их порядок.
-- Просмотр карточек без открытия отдельного окна; добавление и переименование полей.
-- Поиск, копирование значений полей и генератор, доступный для названий, содержащих «пароль» или «password» (без учёта регистра).
-- Поля, названия которых содержат «пароль» или «password», скрыты по умолчанию и отображаются по запросу (без учёта регистра).
-- Хранилище блокируется при потере фокуса Obsidian или после пяти минут бездействия. Временный режим редактирования отключает блокировку при потере фокуса и обновляет таймер блокировки на пять минут при каждом действии в Obsidian.
-- Скопированные значения остаются в буфере обмена, пока вы не замените или не очистите их вручную.
-- При запуске vault страница менеджера закрыта. Откройте её значком Password Kanban на левой панели; если хранилище заблокировано, введите мастер-пароль прямо на странице.
+### 2. Создавайте карточки и работайте с ними
 
-### Установка
+В нужной категории нажмите **+ Добавить аккаунт**. Задайте название карточки, заполните или переименуйте поля. В редакторе можно добавлять, удалять и переставлять поля; в новых карточках уже есть поля «Сайт», «Логин», «Пароль» и «Заметки». Закончив, сохраните изменения. Enter в многострочном поле добавляет новую строку, а **Ctrl/Cmd+Enter** сохраняет карточку при использовании аппаратной клавиатуры.
 
-Плагин поддерживает Obsidian Desktop в Windows 11 и Obsidian Mobile на Android. Установите его через **Настройки → Сторонние плагины → Обзор**, затем включите **Password Kanban** на каждом устройстве. При ручной установке поместите файлы плагина в `<vault>/.obsidian/plugins/password-kanban` и включите его в настройках сторонних плагинов.
+Нажмите **+ Добавить категорию**, чтобы создать колонку, или на значок карандаша в её заголовке, чтобы переименовать. Нажмите на название карточки, чтобы развернуть её, или на значок карандаша, чтобы изменить. Поиск работает по названиям карточек и значениям полей, пока база разблокирована. Перетаскивайте карточки, колонки и поля за ручки, чтобы перемещать или менять их порядок; перед перетаскиванием карточки очистите поиск. На Android нажмите и немного удерживайте ручку перед перетаскиванием.
 
-При первом запуске задайте мастер-пароль длиной не менее 12 символов. Чтобы использовать одну базу на обоих устройствах, синхронизируйте vault (включая скрытые файлы `.obsidian`, если нужно синхронизировать настройки плагина), дождитесь завершения синхронизации перед открытием базы на другом устройстве и используйте тот же мастер-пароль. Храните отдельную резервную копию vault: синхронизация не заменяет резервное копирование.
+Значения полей с названием, содержащим «пароль» или “password”, скрыты по умолчанию. При необходимости покажите значение или воспользуйтесь кнопкой **Генерировать**, доступной для таких полей. Кнопка копирования помещает значение в буфер обмена; оно останется там, пока вы не скопируете другое или не очистите буфер вручную.
 
-Перетаскивайте карточки, колонки и поля за ручки. На Android перед перетаскиванием нажмите и немного удерживайте ручку. Enter в многострочном поле добавляет новую строку; для сохранения нажмите кнопку **Сохранить изменения** (или Ctrl/Cmd+Enter с аппаратной клавиатуры).
+### 3. Синхронизируйте базу между устройствами
 
-### Безопасность
+Зашифрованная база хранится в файле `.password-kanban.enc` в корне vault. Чтобы использовать её на другом устройстве, синхронизируйте тот же vault, дождитесь завершения синхронизации и только потом открывайте базу на другом устройстве. Введите тот же мастер-пароль. Включайте скрытую папку `.obsidian` в синхронизацию, только если хотите синхронизировать также настройки плагина. Храните отдельную резервную копию: синхронизация не заменяет её.
 
-- Файл базы: `.password-kanban.enc` в корне vault.
-- Шифрование: AES-256-GCM; ключ выводится с помощью PBKDF2-HMAC-SHA-256 (600 000 итераций).
-- Пароли и данные карточек не записываются в Markdown; мастер-пароль не сохраняется.
-- Восстановить забытый мастер-пароль нельзя.
-- Плагин не проходил независимый аудит безопасности. Он защищает файл vault в закрытом состоянии, но не от вредоносных программ на разблокированном устройстве.
+Обнаружение конфликтов работает по возможности: если конфликт найден, плагин не перезаписывает основную базу, а сохраняет локальную зашифрованную копию в `.password-kanban-conflicts`. Восстановить её можно командой **Restore a local copy after a sync conflict**.
 
-При очистке буфера плагин сначала проверяет, осталось ли в нём скопированное значение. Если Obsidian не может прочитать буфер или его содержимое изменилось, плагин не очищает его. Таймер не срабатывает после закрытия Obsidian.
+### 4. Учитывайте ограничения безопасности
 
-### Синхронизация и ограничения
+База шифруется алгоритмом AES-256-GCM; ключ выводится с помощью PBKDF2-HMAC-SHA-256 (600 000 итераций). Пароли и данные карточек не записываются в Markdown. База блокируется при потере фокуса Obsidian или после пяти минут бездействия. Чтобы переключиться из Obsidian в другое окно без блокировки, включите **Режим редактирования** на панели доски: он отключает блокировку при потере фокуса, но база всё равно заблокируется после пяти минут бездействия (таймер обновляется при действиях в Obsidian). При блокировке несохранённые изменения редактора теряются.
 
-Обнаружение конфликтов синхронизации работает по возможности. Локальная копия сохраняется в `.password-kanban-conflicts`; её можно восстановить командой **Restore a local copy after a sync conflict**.
-
-Импорт, экспорт, автоматическое резервное копирование и смена мастер-пароля пока не поддерживаются. Перед использованием базы на другом устройстве убедитесь, что синхронизация vault завершилась.
-
-## Сборка
-
-Нужны Node.js и npm. Выполните `npm ci`, затем `npm run build`. SortableJS 1.15.7 включается в `main.js`; плагин не загружает его с CDN и не обращается к сети для сортировки. Лицензия сторонней библиотеки: [MIT](THIRD_PARTY_NOTICES.md).
+Плагин не проходил независимый аудит безопасности; он защищает файл базы в закрытом состоянии, но не от вредоносных программ на разблокированном устройстве. Импорт, экспорт, автоматическое резервное копирование и смена мастер-пароля не поддерживаются.
