@@ -590,6 +590,7 @@ class EntryEditorModal extends Modal {
   addFieldRow(container, field = {}) {
     const row = makeEl("div", "vkp-field-edit-row");
     row.dataset.id = field.id || crypto.randomUUID();
+    const controls = makeEl("div", "vkp-field-edit-controls");
     const label = makeEl("input", "vkp-input vkp-field-label");
     label.placeholder = t("Название поля", "Field name");
     label.value = field.label || "";
@@ -622,14 +623,15 @@ class EntryEditorModal extends Modal {
       value.dispatchEvent(new Event("input", { bubbles: true }));
     });
     updateGeneratorVisibility();
-    const remove = makeEl("button", "vkp-small vkp-danger", "×");
+    const remove = makeEl("button", "vkp-small vkp-danger vkp-field-remove", "×");
     remove.type = "button";
     remove.setAttribute("aria-label", t("Удалить поле", "Delete field"));
     remove.title = t("Удалить поле", "Delete field");
     remove.addEventListener("click", () => {
       row.remove();
     });
-    row.append(grip, label, value, generate, remove);
+    controls.append(grip, label, generate, remove);
+    row.append(controls, value);
     container.appendChild(row);
   }
 

@@ -1415,6 +1415,7 @@ var EntryEditorModal = class extends Modal {
   addFieldRow(container, field = {}) {
     const row = makeEl("div", "vkp-field-edit-row");
     row.dataset.id = field.id || crypto.randomUUID();
+    const controls = makeEl("div", "vkp-field-edit-controls");
     const label = makeEl("input", "vkp-input vkp-field-label");
     label.placeholder = t("\u041D\u0430\u0437\u0432\u0430\u043D\u0438\u0435 \u043F\u043E\u043B\u044F", "Field name");
     label.value = field.label || "";
@@ -1447,14 +1448,15 @@ var EntryEditorModal = class extends Modal {
       value.dispatchEvent(new Event("input", { bubbles: true }));
     });
     updateGeneratorVisibility();
-    const remove = makeEl("button", "vkp-small vkp-danger", "\xD7");
+    const remove = makeEl("button", "vkp-small vkp-danger vkp-field-remove", "\xD7");
     remove.type = "button";
     remove.setAttribute("aria-label", t("\u0423\u0434\u0430\u043B\u0438\u0442\u044C \u043F\u043E\u043B\u0435", "Delete field"));
     remove.title = t("\u0423\u0434\u0430\u043B\u0438\u0442\u044C \u043F\u043E\u043B\u0435", "Delete field");
     remove.addEventListener("click", () => {
       row.remove();
     });
-    row.append(grip, label, value, generate, remove);
+    controls.append(grip, label, generate, remove);
+    row.append(controls, value);
     container.appendChild(row);
   }
   onOpen() {
